@@ -15,7 +15,8 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
     });
   }
   const cursor = req.query.cursor;
-  const fetchFriendsLimit = 10;
+  const fetchFriendsLimit = 1;
+
   try {
     const friends = await prisma.user.findMany({
       where: {
@@ -28,14 +29,29 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
           },
         }),
       },
+      select: {
+        id: true,
+        email: true,
+        created_at: true,
+        profile: {
+          select: {
+            firstName: true,
+            lastName: true,
+            profileImgUrl: true,
+          },
+        },
+      },
       orderBy: [
         {
           created_at: "asc",
+        },
+        {
           id: "asc",
         },
       ],
       take: fetchFriendsLimit + 1,
     });
+
     const hasMore = friends.length > fetchFriendsLimit;
 
     const friendsList = hasMore
@@ -49,7 +65,9 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
       friends: friendsList,
       nextCursor,
     });
-  } catch (error) {}
+  } catch (error) {
+    console.log(error);
+  }
 });
 
 export default friendsRoute;

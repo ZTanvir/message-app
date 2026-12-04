@@ -67,3 +67,18 @@ export type GetConversationApiResponse = {
   conversations: Message[];
   nextCursor: number | null;
 };
+type Friends = {
+  id: string;
+  email: string;
+  created_at: Date;
+  profile: {
+    firstName: string | null;
+    lastName: string | null;
+    profileImgUrl: string | null;
+  } | null;
+};
+export type PeopleYouMayKnowApiResponse = {
+  success: boolean;
+  friends: Friends[];
+  nextCursor: string | null;
+};
