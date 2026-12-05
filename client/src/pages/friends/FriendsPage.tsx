@@ -45,14 +45,19 @@ export default function FriendsPage() {
         </React.Fragment>
       ))}
       <button
+        className="rounded-sm bg-orange-500 px-3 py-2 text-white hover:cursor-pointer disabled:bg-gray-400"
         onClick={() => fetchNextPage()}
         disabled={!hasNextPage || isFetching}
       >
-        {isFetchingNextPage
-          ? "Loading more..."
-          : hasNextPage
-            ? "Load More"
-            : "Nothing more to load"}
+        {isFetchingNextPage ? (
+          <span className="flex items-center gap-2">
+            Loading more <Spinner />
+          </span>
+        ) : hasNextPage ? (
+          "Load More"
+        ) : (
+          "Nothing more to load"
+        )}
       </button>
     </main>
   );
