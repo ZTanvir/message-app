@@ -31,7 +31,6 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
       },
       select: {
         id: true,
-        email: true,
         created_at: true,
         profile: {
           select: {

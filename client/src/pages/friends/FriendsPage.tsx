@@ -3,6 +3,7 @@ import friendsService from "../../services/friendsService";
 import Spinner from "../../components/Spinner";
 import React from "react";
 import ErrorMessage from "../../components/ErrorMessage";
+import People from "./Components/People";
 
 export default function FriendsPage() {
   const {
@@ -40,7 +41,12 @@ export default function FriendsPage() {
       {data?.pages.map((group, i) => (
         <React.Fragment key={i}>
           {group.friends.map((project) => (
-            <p key={project.id}>{project.email}</p>
+            <People
+              profileId={project.id}
+              avatarImgUrl={project.profile.profileImgUrl}
+              fname={project.profile.firstName}
+              lname={project.profile.firstName}
+            />
           ))}
         </React.Fragment>
       ))}

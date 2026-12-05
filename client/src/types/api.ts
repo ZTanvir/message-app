@@ -69,13 +69,12 @@ export type GetConversationApiResponse = {
 };
 type Friends = {
   id: string;
-  email: string;
   created_at: Date;
   profile: {
     firstName: string | null;
     lastName: string | null;
     profileImgUrl: string | null;
-  } | null;
+  };
 };
 export type PeopleYouMayKnowApiResponse = {
   success: boolean;
