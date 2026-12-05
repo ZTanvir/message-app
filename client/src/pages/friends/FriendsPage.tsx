@@ -2,12 +2,14 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import friendsService from "../../services/friendsService";
 import Spinner from "../../components/Spinner";
 import React from "react";
+import ErrorMessage from "../../components/ErrorMessage";
 
 export default function FriendsPage() {
   const {
     data,
     error,
     fetchNextPage,
+    refetch,
     hasNextPage,
     isFetching,
     isFetchingNextPage,
@@ -22,6 +24,13 @@ export default function FriendsPage() {
     return (
       <main className="flex h-full flex-1 items-center justify-center">
         <Spinner classname="w-10 h-10" />
+      </main>
+    );
+  }
+  if (error) {
+    return (
+      <main className="flex h-full flex-1 items-center justify-center">
+        <ErrorMessage message={error.message} refetch={refetch} />
       </main>
     );
   }
