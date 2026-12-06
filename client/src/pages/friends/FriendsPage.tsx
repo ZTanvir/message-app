@@ -38,10 +38,12 @@ export default function FriendsPage() {
 
   return (
     <main>
+      <h1 className="text-2xl">People you may know</h1>
       {data?.pages.map((group, i) => (
         <React.Fragment key={i}>
           {group.friends.map((project) => (
             <People
+              key={project.id}
               profileId={project.id}
               avatarImgUrl={project.profile.profileImgUrl}
               fname={project.profile.firstName}
