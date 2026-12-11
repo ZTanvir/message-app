@@ -19,7 +19,7 @@ export default function People({
     ? `${supabaseBucketUrl}/${avatarImgUrl}`
     : avatarImgUrl;
   return (
-    <section className="flex justify-between">
+    <section className="flex items-center justify-between">
       <div className="flex items-center gap-2">
         <ProfileImg className="h-15 w-15 rounded-full" imageUrl={imageUrl} />
         <p>
@@ -31,7 +31,9 @@ export default function People({
           </Link>
         </p>
       </div>
-      <button>Add Friend</button>
+      <button className="rounded-sm bg-orange-400 px-3 py-2 text-white transition-colors duration-200 hover:cursor-pointer hover:bg-orange-500">
+        Add Friend
+      </button>
     </section>
   );
 }
