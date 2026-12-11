@@ -1,6 +1,8 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import ProfileImg from "../../../components/ProfileImg";
 import { supabaseBucketUrl } from "../../../constants";
 import { Link } from "react-router";
+import friendsService from "../../../services/friendsService";
 
 type PeoplePros = {
   profileId: string;
@@ -18,6 +20,21 @@ export default function People({
   const imageUrl = avatarImgUrl
     ? `${supabaseBucketUrl}/${avatarImgUrl}`
     : avatarImgUrl;
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: (peopleId: string) => friendsService.addPeople(peopleId),
+    onSuccess: (data) => {
+      if (data.success) {
+        const timer2s = 2000;
+        setTimeout(() => {
+          queryClient.invalidateQueries({ queryKey: ["people-you-may-know"] });
+        }, timer2s);
+      }
+    },
+  });
+  const handleSentFriendRequest = () => {
+    mutation.mutate(profileId);
+  };
   return (
     <section className="flex items-center justify-between">
       <div className="flex items-center gap-2">
@@ -31,8 +48,18 @@ export default function People({
           </Link>
         </p>
       </div>
-      <button className="rounded-sm bg-orange-400 px-3 py-2 text-white transition-colors duration-200 hover:cursor-pointer hover:bg-orange-500">
-        Add Friend
+      <button
+        disabled={mutation.isSuccess}
+        onClick={handleSentFriendRequest}
+        className="rounded-sm bg-orange-400 px-3 py-2 text-white transition-colors duration-200 hover:cursor-pointer hover:bg-orange-500 disabled:bg-gray-300"
+      >
+        <span>
+          {mutation.isPending
+            ? "Sending request..."
+            : mutation.isSuccess
+              ? "Request sent"
+              : "Sent request"}
+        </span>
       </button>
     </section>
   );
