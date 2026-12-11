@@ -39,34 +39,36 @@ export default function FriendsPage() {
   return (
     <main>
       <h1 className="text-2xl">People you may know</h1>
-      {data?.pages.map((group, i) => (
-        <React.Fragment key={i}>
-          {group.friends.map((project) => (
-            <People
-              key={project.id}
-              profileId={project.id}
-              avatarImgUrl={project.profile.profileImgUrl}
-              fname={project.profile.firstName}
-              lname={project.profile.firstName}
-            />
-          ))}
-        </React.Fragment>
-      ))}
-      <button
-        className="rounded-sm bg-orange-500 px-3 py-2 text-white hover:cursor-pointer disabled:bg-gray-400"
-        onClick={() => fetchNextPage()}
-        disabled={!hasNextPage || isFetching}
-      >
-        {isFetchingNextPage ? (
-          <span className="flex items-center gap-2">
-            Loading more <Spinner />
-          </span>
-        ) : hasNextPage ? (
-          "Load More"
-        ) : (
-          "Nothing more to load"
-        )}
-      </button>
+      <div className="flex flex-col gap-2">
+        {data?.pages.map((group, i) => (
+          <React.Fragment key={i}>
+            {group.friends.map((project) => (
+              <People
+                key={project.id}
+                profileId={project.id}
+                avatarImgUrl={project.profile.profileImgUrl}
+                fname={project.profile.firstName}
+                lname={project.profile.firstName}
+              />
+            ))}
+          </React.Fragment>
+        ))}
+        <button
+          className="self-center rounded-sm bg-orange-500 px-3 py-2 text-white hover:cursor-pointer disabled:bg-gray-400"
+          onClick={() => fetchNextPage()}
+          disabled={!hasNextPage || isFetching}
+        >
+          {isFetchingNextPage ? (
+            <span className="flex items-center gap-2">
+              Loading more <Spinner />
+            </span>
+          ) : hasNextPage ? (
+            "Load More"
+          ) : (
+            "Nothing more to load"
+          )}
+        </button>
+      </div>
     </main>
   );
 }
