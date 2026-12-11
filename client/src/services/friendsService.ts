@@ -21,4 +21,7 @@ async function getPeopleYouMayKnow({
   }
   throw new ApiError(data.message, res.status);
 }
-export default { getPeopleYouMayKnow };
+
+async function addPeople(peopleId: string) {}
+
+export default { getPeopleYouMayKnow, addPeople };

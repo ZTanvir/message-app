@@ -2,6 +2,8 @@ import { Router } from "express";
 import { prisma } from "../lib/prisma.ts";
 import passport from "passport";
 import type { UserTokenData } from "../types/user.ts";
+import AppError from "../utils/appError.ts";
+import { Prisma } from "../../prisma/generated/prisma/client.ts";
 
 const friendsRoute = Router();
 
@@ -65,8 +67,42 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
       nextCursor,
     });
   } catch (error) {
-    console.log(error);
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      throw new AppError("Db query known error", Number(error.code));
+    }
+    throw new AppError("Db error", 500);
   }
 });
+
+friendsRoute.post(
+  "/people-you-may-know/:requesterId/sent",
+  async (req, res) => {
+    const loggedInUser = req.user as UserTokenData;
+    if (!loggedInUser) {
+      return res.json({
+        message: "User not logged in",
+      });
+    }
+    const requesterId = req.params.requesterId;
+    try {
+      await prisma.friendship.create({
+        data: {
+          requesterId,
+          addresseeId: loggedInUser.id,
+          status: "PENDING",
+        },
+      });
+      return res.status(201).json({
+        success: true,
+        message: "Friend request sent",
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        throw new AppError("Db query known error", Number(error.code));
+      }
+      throw new AppError("Db error", 500);
+    }
+  },
+);
 
 export default friendsRoute;
