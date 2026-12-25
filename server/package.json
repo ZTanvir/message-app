@@ -25,7 +25,7 @@
     "dev": "cross-env NODE_ENV=development nodemon --exec tsx src/server.ts",
     "production": "cross-env NODE_ENV=production nodemon --exec tsx src/server.ts",
     "test": "cross-env NODE_ENV=test nodemon --exec tsx src/server.ts",
-    "prisma:dev": "npx prisma studiodev"
+    "prisma:dev": "npx prisma studio"
   },
   "dependencies": {
     "@message-app/shared": "*",

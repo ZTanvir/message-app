@@ -52,12 +52,45 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
       ],
       take: fetchFriendsLimit + 1,
     });
+    const sentReqIds = await prisma.friendship.findMany({
+      where: {
+        requesterId: loggedInUser.id,
+      },
+      select: {
+        addresseeId: true,
+      },
+    });
+    const receiveReqIds = await prisma.friendship.findMany({
+      where: {
+        addresseeId: loggedInUser.id,
+      },
+      select: {
+        requesterId: true,
+      },
+    });
+    const omittedIds = new Set();
+    for (const element of sentReqIds) {
+      omittedIds.add(element.addresseeId);
+    }
+    for (const element of receiveReqIds) {
+      omittedIds.add(element.requesterId);
+    }
+    const possibleFriends = friends.filter(
+      (friend) => !omittedIds.has(friend.id),
+    );
+
+    console.log("Sent req", sentReqIds);
+    console.log("receive req", receiveReqIds);
+    console.log("Friends", friends);
+    console.log("omitted ids", omittedIds);
+    console.log("possible friends", possibleFriends);
+    console.log("New req------");
 
     const hasMore = friends.length > fetchFriendsLimit;
 
     const friendsList = hasMore
-      ? friends.splice(0, fetchFriendsLimit)
-      : friends;
+      ? possibleFriends.splice(0, fetchFriendsLimit)
+      : possibleFriends;
 
     const nextCursor = hasMore ? friends[friends.length - 1].created_at : null;
 
@@ -87,8 +120,8 @@ friendsRoute.post(
     try {
       await prisma.friendship.create({
         data: {
-          requesterId,
-          addresseeId: loggedInUser.id,
+          requesterId: loggedInUser.id,
+          addresseeId: requesterId,
           status: "PENDING",
         },
       });

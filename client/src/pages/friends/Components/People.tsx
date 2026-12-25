@@ -32,8 +32,10 @@ export default function People({
       }
     },
   });
+
   const handleSentFriendRequest = () => {
     mutation.mutate(profileId);
+    queryClient.invalidateQueries({ queryKey: ["people-you-may-know"] });
   };
   return (
     <section className="flex items-center justify-between">
