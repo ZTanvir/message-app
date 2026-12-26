@@ -75,9 +75,9 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
     for (const element of receiveReqIds) {
       omittedIds.add(element.requesterId);
     }
-    const possibleFriends = friends.filter(
-      (friend) => !omittedIds.has(friend.id),
-    );
+    const possibleFriends = friends
+      .slice(0, fetchFriendsLimit)
+      .filter((friend) => !omittedIds.has(friend.id));
 
     console.log("Sent req", sentReqIds);
     console.log("receive req", receiveReqIds);
@@ -89,7 +89,7 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
     const hasMore = friends.length > fetchFriendsLimit;
 
     const friendsList = hasMore
-      ? possibleFriends.splice(0, fetchFriendsLimit)
+      ? possibleFriends.slice(0, fetchFriendsLimit)
       : possibleFriends;
 
     const nextCursor = hasMore ? friends[friends.length - 1].created_at : null;
