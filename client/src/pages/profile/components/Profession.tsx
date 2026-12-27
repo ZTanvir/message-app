@@ -15,6 +15,7 @@ import { cn } from "../../../utils/schemas/cn";
 
 type ProfessionProps = {
   profile: Profile;
+  isEditable: boolean;
 };
 type EditProfessionFormProps = {
   profile: Profile;
@@ -169,7 +170,7 @@ function EditProfessionForm({
   );
 }
 
-export default function Profession({ profile }: ProfessionProps) {
+export default function Profession({ profile, isEditable }: ProfessionProps) {
   const [isEditingProfile, setIsEditingProfile] = useState(false);
 
   const fullName =
@@ -205,13 +206,15 @@ export default function Profession({ profile }: ProfessionProps) {
         </div>
       )}
 
-      <button
-        onClick={() => setIsEditingProfile((prev) => !prev)}
-        title="edit"
-        className="cursor-pointer"
-      >
-        <PencilIcon className="h-5 w-5" />
-      </button>
+      {isEditable && (
+        <button
+          onClick={() => setIsEditingProfile((prev) => !prev)}
+          title="edit"
+          className="cursor-pointer"
+        >
+          <PencilIcon className="h-5 w-5" />
+        </button>
+      )}
     </section>
   );
 }

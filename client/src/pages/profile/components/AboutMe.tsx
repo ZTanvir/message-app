@@ -9,6 +9,7 @@ import { useParams } from "react-router";
 
 type AboutMeProps = {
   about: string | null | undefined;
+  isEditable: boolean;
 };
 
 type AboutMeFormProps = {
@@ -82,18 +83,20 @@ function AboutMeForm({ aboutData, handleCloseForm }: AboutMeFormProps) {
   );
 }
 
-export default function AboutMe({ about }: AboutMeProps) {
+export default function AboutMe({ about, isEditable }: AboutMeProps) {
   const [showAboutForm, setShowAboutForm] = useState(false);
   return (
     <>
       <div className="flex justify-between">
         <h2 className="text-xl">About me</h2>
-        <button
-          className="cursor-pointer"
-          onClick={() => setShowAboutForm((prev) => !prev)}
-        >
-          <PencilIcon className="h-5 w-5 cursor-pointer" />
-        </button>
+        {isEditable && (
+          <button
+            className="cursor-pointer"
+            onClick={() => setShowAboutForm((prev) => !prev)}
+          >
+            <PencilIcon className="h-5 w-5 cursor-pointer" />
+          </button>
+        )}
       </div>
       {showAboutForm ? (
         <AboutMeForm

@@ -14,6 +14,7 @@ import PhotoEditContainer from "./components/PhotoEdit";
 import Profession from "./components/Profession";
 import AboutMe from "./components/AboutMe";
 import { supabaseBucketUrl } from "../../constants";
+import { useAuthContext } from "../../hooks/contextConsume";
 
 export default function ProfilePage() {
   const { userId } = useParams();
@@ -25,6 +26,8 @@ export default function ProfilePage() {
   });
   const coverPhotoDialog = useRef<DialogHandle>(null);
   const profilePhotoDialog = useRef<DialogHandle>(null);
+  const { user } = useAuthContext();
+  const isUserProfile = user?.id === userId;
 
   if (isPending) {
     return <Spinner classname="w-15 h-15 border-4 fixed inset-0 m-auto" />;
@@ -81,32 +84,36 @@ export default function ProfilePage() {
                   : "bg-linear-to-b from-slate-50 via-gray-100 to-gray-300",
               )}
             >
-              <button
-                onClick={handleOpenCoverPhotoDialog}
-                className="absolute top-5 right-5 flex items-center gap-x-2 rounded-lg bg-gray-400 p-2 text-white transition-colors duration-300 hover:cursor-pointer hover:bg-gray-400/50"
-              >
-                <CameraIcon className="h-5 w-5" />
-                <span>Edit cover image</span>
-              </button>
+              {isUserProfile && (
+                <button
+                  onClick={handleOpenCoverPhotoDialog}
+                  className="absolute top-5 right-5 flex items-center gap-x-2 rounded-lg bg-gray-400 p-2 text-white transition-colors duration-300 hover:cursor-pointer hover:bg-gray-400/50"
+                >
+                  <CameraIcon className="h-5 w-5" />
+                  <span>Edit cover image</span>
+                </button>
+              )}
             </div>
             {/* Profession */}
-            <Profession profile={data?.user} />
+            <Profession isEditable={isUserProfile} profile={data?.user} />
             {/* profile image */}
             <div className="absolute top-1/2 left-1/2 -translate-1/2 md:left-25 md:-translate-y-1/2">
               <div className="overflow-hidden rounded-full bg-white p-1">
                 <ProfileImg imageUrl={profileImgUrl} className="rounded-full" />
               </div>
-              <button
-                onClick={handleOpenProfilePhotoDialog}
-                className="absolute right-0 bottom-0 cursor-pointer rounded-full bg-gray-200 p-2 transition-colors duration-300 hover:bg-gray-300/80"
-              >
-                <CameraIcon className="h-8 w-8" />
-              </button>
+              {isUserProfile && (
+                <button
+                  onClick={handleOpenProfilePhotoDialog}
+                  className="absolute right-0 bottom-0 cursor-pointer rounded-full bg-gray-200 p-2 transition-colors duration-300 hover:bg-gray-300/80"
+                >
+                  <CameraIcon className="h-8 w-8" />
+                </button>
+              )}
             </div>
           </Card>
           {/* about me */}
           <Card className="flex flex-col justify-between">
-            <AboutMe about={data.user.about} />
+            <AboutMe isEditable={isUserProfile} about={data.user.about} />
           </Card>
         </div>
         {/* similar profile */}
