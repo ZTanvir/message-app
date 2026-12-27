@@ -79,13 +79,6 @@ friendsRoute.get("/people-you-may-know", async (req, res) => {
       .slice(0, fetchFriendsLimit)
       .filter((friend) => !omittedIds.has(friend.id));
 
-    console.log("Sent req", sentReqIds);
-    console.log("receive req", receiveReqIds);
-    console.log("Friends", friends);
-    console.log("omitted ids", omittedIds);
-    console.log("possible friends", possibleFriends);
-    console.log("New req------");
-
     const hasMore = friends.length > fetchFriendsLimit;
 
     const friendsList = hasMore
