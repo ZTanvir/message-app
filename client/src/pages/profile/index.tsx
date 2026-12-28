@@ -15,6 +15,7 @@ import Profession from "./components/Profession";
 import AboutMe from "./components/AboutMe";
 import { supabaseBucketUrl } from "../../constants";
 import { useAuthContext } from "../../hooks/contextConsume";
+import Friends from "./components/Friends";
 
 export default function ProfilePage() {
   const { userId } = useParams();
@@ -116,13 +117,17 @@ export default function ProfilePage() {
             <AboutMe isEditable={isUserProfile} about={data.user.about} />
           </Card>
         </div>
+
         {/* similar profile */}
-        <div className="">
-          <Card>
-            <h3>Similar profiles</h3>
-            {/* profiles */}
-          </Card>
-        </div>
+        {isUserProfile && (
+          <div className="">
+            <Card>
+              <h3>Friends</h3>
+              <Friends />
+              {/* profiles */}
+            </Card>
+          </div>
+        )}
       </main>
       <Modal title="Edit cover photo." ref={coverPhotoDialog}>
         <PhotoEditContainer
